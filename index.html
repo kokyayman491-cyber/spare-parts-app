@@ -140,6 +140,30 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 
 <script>
 const KEY='sparePartsManager_v1';
+const iName=document.getElementById('iName');
+const iCode=document.getElementById('iCode');
+const iQty=document.getElementById('iQty');
+const iCost=document.getElementById('iCost');
+const iPrice=document.getElementById('iPrice');
+const iMin=document.getElementById('iMin');
+const saveProductBtn=document.getElementById('saveProductBtn');
+const invSearch=document.getElementById('invSearch');
+const inventoryRows=document.getElementById('inventoryRows');
+const saleDate=document.getElementById('saleDate');
+const purchaseDate=document.getElementById('purchaseDate');
+const eName=document.getElementById('eName');
+const eAmount=document.getElementById('eAmount');
+const eDate=document.getElementById('eDate');
+const expenseRows=document.getElementById('expenseRows');
+const customerDue=document.getElementById('customerDue');
+const supplierDue=document.getElementById('supplierDue');
+const customerAccounts=document.getElementById('customerAccounts');
+const supplierAccounts=document.getElementById('supplierAccounts');
+const manualDebtSummary=document.getElementById('manualDebtSummary');
+const manualDebtRows=document.getElementById('manualDebtRows');
+const homeStats=document.getElementById('homeStats');
+const homeAlerts=document.getElementById('homeAlerts');
+const reportStats=document.getElementById('reportStats');
 let db=loadDB(), editProductId=null;
 function emptyDB(){return {products:[],sales:[],purchases:[],expenses:[],customerDebts:[],counters:{sale:0,purchase:0}}}
 function loadDB(){try{let d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.products))return {...emptyDB(),...d,customerDebts:Array.isArray(d.customerDebts)?d.customerDebts:[],counters:{...emptyDB().counters,...(d.counters||{})}}}catch(e){}let fresh=emptyDB();try{let old=JSON.parse(localStorage.getItem('shopProducts')||'[]');if(Array.isArray(old)){fresh.products=old.map(p=>({...p,id:p.id||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),min:p.min??3}));}}catch(e){}try{let oldSales=JSON.parse(localStorage.getItem('shopSales')||'[]');if(Array.isArray(oldSales))fresh.sales=oldSales.map(x=>({...x,id:x.id||('s'+Math.random().toString(36).slice(2)),invoice:x.invoice||'م-قديم',date:x.date||today(),party:x.customer||'',lines:x.lines||[{product:x.product||'فاتورة قديمة',code:'',qty:x.qty||0,price:x.price||0,costAtTime:0,lineTotal:x.total||0}],total:x.total||0,paid:x.paid||0,remaining:x.remaining||0}));}catch(e){}try{let oldPurchases=JSON.parse(localStorage.getItem('shopPurchases')||'[]');if(Array.isArray(oldPurchases))fresh.purchases=oldPurchases.map(x=>({...x,id:x.id||('b'+Math.random().toString(36).slice(2)),invoice:x.invoice||'ش-قديم',date:x.date||today(),party:x.supplier||'',lines:x.lines||[{product:x.product||'فاتورة قديمة',code:'',qty:x.qty||0,price:x.price||0,costAtTime:x.price||0,lineTotal:x.total||0}],total:x.total||0,paid:x.paid||0,remaining:x.remaining||0}));}catch(e){}return fresh}
@@ -225,7 +249,7 @@ saleDate.value=today();purchaseDate.value=today();eDate.value=today();document.g
 </script>
 <script>
 if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 }
 </script>
 </body></html>
