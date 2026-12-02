@@ -36,7 +36,7 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 </style>
 </head>
 <body>
-<header><h1>إدارة محل قطع الغيار</h1><small>المخزون · المبيعات · المشتريات · الحسابات · المصروفات</small></header>
+<header><h1>المزاحم1</h1><small>تحت إدارة أيمن مسعد · المخزون · المبيعات · المشتريات · الحسابات · المصروفات</small></header>
 <nav class="no-print" id="nav">
 <button data-page="home" class="active">الرئيسية</button>
 <button data-page="inventory">المخزون</button>
@@ -59,14 +59,14 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 <input id="invSearch" placeholder="ابحث بالاسم أو الكود" oninput="renderInventory()">
 <div class="grid">
 <div><label>اسم الصنف</label><input id="iName"></div>
-<div><label>كود الصنف</label><input id="iCode"></div>
+<div><label>كود الصنف (اختياري)</label><input id="iCode" placeholder="يمكن تركه فارغًا"></div>
 <div><label>الكمية الحالية</label><input id="iQty" type="number" min="0" step="1"></div>
 <div><label>سعر الشراء</label><input id="iCost" type="number" min="0" step="0.01"></div>
 <div><label>سعر البيع</label><input id="iPrice" type="number" min="0" step="0.01"></div>
 <div><label>حد التنبيه عنده</label><input id="iMin" type="number" min="0" step="1" value="3"></div>
 </div>
 <div class="form-actions"><button onclick="saveProduct()" id="saveProductBtn">إضافة الصنف</button><button class="secondary" onclick="clearProductForm()">إلغاء</button></div>
-<p class="muted">لا يمكن تكرار كود الصنف. حذف الصنف لا يمسح فواتيره السابقة.</p></div>
+<p class="muted">كود الصنف اختياري، ولا يمكن تكرار الكود إذا تم إدخاله. حذف الصنف لا يمسح فواتيره السابقة.</p></div>
 <div class="panel"><h3>الأصناف المسجلة</h3><div class="table-wrap"><table><thead><tr><th>الصنف</th><th>الكود</th><th>الكمية</th><th>شراء</th><th>بيع</th><th>قيمة المخزون</th><th>إجراءات</th></tr></thead><tbody id="inventoryRows"></tbody></table></div></div>
 </section>
 
@@ -81,7 +81,7 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 <div class="grid" style="margin-top:12px"><div><label>المدفوع</label><input id="salePaid" type="number" min="0" step="0.01" value="0" oninput="updateTotals('sale')"></div><div><label>الإجمالي</label><div class="total" id="saleTotal">0.00</div></div><div><label>المتبقي</label><div class="total" id="saleRemaining">0.00</div></div></div>
 <div class="form-actions"><button class="success" onclick="saveInvoice('sale')">حفظ وطباعة الفاتورة</button></div>
 </div>
-<div class="panel"><h3>سجل المبيعات</h3><div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>عرض</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
+<div class="panel"><h3>سجل المبيعات</h3><div class="grid no-print" style="margin-bottom:10px"><div><label>من تاريخ</label><input id="salesExportFrom" type="date"></div><div><label>إلى تاريخ</label><input id="salesExportTo" type="date"></div><div style="align-self:end"><button class="success" onclick="exportInvoicesToExcel('sale')">تصدير المبيعات إلى Excel</button></div></div><div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>العميل</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>عرض</th></tr></thead><tbody id="salesRows"></tbody></table></div></div>
 </section>
 
 <section id="purchases" class="page hidden">
@@ -95,7 +95,7 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 <div class="grid" style="margin-top:12px"><div><label>المدفوع</label><input id="purchasePaid" type="number" min="0" step="0.01" value="0" oninput="updateTotals('purchase')"></div><div><label>الإجمالي</label><div class="total" id="purchaseTotal">0.00</div></div><div><label>المتبقي</label><div class="total" id="purchaseRemaining">0.00</div></div></div>
 <div class="form-actions"><button class="success" onclick="saveInvoice('purchase')">حفظ وطباعة الفاتورة</button></div>
 </div>
-<div class="panel"><h3>سجل المشتريات</h3><div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>المورد</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>عرض</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
+<div class="panel"><h3>سجل المشتريات</h3><div class="grid no-print" style="margin-bottom:10px"><div><label>من تاريخ</label><input id="purchasesExportFrom" type="date"></div><div><label>إلى تاريخ</label><input id="purchasesExportTo" type="date"></div><div style="align-self:end"><button class="success" onclick="exportInvoicesToExcel('purchase')">تصدير المشتريات إلى Excel</button></div></div><div class="table-wrap"><table><thead><tr><th>الفاتورة</th><th>التاريخ</th><th>المورد</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th><th>عرض</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div>
 </section>
 
 <section id="expenses" class="page hidden">
@@ -138,6 +138,7 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 </main>
 <footer>برنامج إدارة محل قطع الغيار</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const KEY='sparePartsManager_v1';
 const iName=document.getElementById('iName');
@@ -182,16 +183,16 @@ function nextNo(type){return (type==='sale'?'م':'ش')+'-'+String((db.counters[t
 function clearProductForm(){editProductId=null;['iName','iCode','iQty','iCost','iPrice'].forEach(x=>document.getElementById(x).value='');document.getElementById('iMin').value=3;document.getElementById('saveProductBtn').textContent='إضافة الصنف'}
 function saveProduct(){
  let name=iName.value.trim(),code=iCode.value.trim(),qty=Number(iQty.value),cost=Number(iCost.value),price=Number(iPrice.value),min=Number(iMin.value);
- if(!name||!code||iQty.value===''||iCost.value===''||iPrice.value===''||!Number.isInteger(qty)||qty<0||cost<0||price<0||!Number.isInteger(min)||min<0){alert('راجِع البيانات؛ الاسم والكود والكمية والأسعار مطلوبة.');return}
- if(db.products.some(p=>p.code.toLowerCase()===code.toLowerCase()&&p.id!==editProductId)){alert('كود الصنف مستخدم بالفعل.');return}
+ if(!name||iQty.value===''||iCost.value===''||iPrice.value===''||!Number.isInteger(qty)||qty<0||cost<0||price<0||!Number.isInteger(min)||min<0){alert('راجِع البيانات؛ الاسم والكمية والأسعار مطلوبة.');return}
+ if(code&&db.products.some(p=>String(p.code||'').toLowerCase()===code.toLowerCase()&&p.id!==editProductId)){alert('كود الصنف مستخدم بالفعل.');return}
  if(editProductId){let p=db.products.find(x=>x.id===editProductId);Object.assign(p,{name,code,qty,cost,price,min})}
  else db.products.push({id:id(),name,code,qty,cost,price,min});
  persist();clearProductForm();renderAll();alert('تم حفظ الصنف');
 }
 function editProduct(pid){let p=db.products.find(x=>x.id===pid);if(!p)return;editProductId=pid;iName.value=p.name;iCode.value=p.code;iQty.value=p.qty;iCost.value=p.cost;iPrice.value=p.price;iMin.value=p.min??3;saveProductBtn.textContent='حفظ التعديل';window.scrollTo(0,0)}
 function deleteProduct(pid){let p=db.products.find(x=>x.id===pid);if(!p)return;if(!confirm('حذف الصنف من قائمة المخزون؟ الفواتير القديمة ستظل محفوظة.'))return;db.products=db.products.filter(x=>x.id!==pid);persist();renderAll()}
-function renderInventory(){let q=(invSearch.value||'').trim().toLowerCase();let arr=db.products.filter(p=>p.name.toLowerCase().includes(q)||p.code.toLowerCase().includes(q));inventoryRows.innerHTML=arr.map(p=>`<tr class="${p.qty<=(p.min??3)?'low':''}"><td>${esc(p.name)}${p.qty<=(p.min??3)?' ⚠':''}</td><td>${esc(p.code)}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.qty*p.cost)}</td><td><div class="row-actions"><button onclick="editProduct('${p.id}')">تعديل</button><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="7">لا توجد أصناف</td></tr>'}
-function addLine(type){let host=document.getElementById(type+'Lines'),line=document.createElement('div');line.className='item-line';line.innerHTML=`<div class="wide"><label>الصنف</label><select class="ln-product" onchange="lineChanged(this,'${type}')"><option value="">اختار صنف</option>${db.products.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.code)} (المتاح ${p.qty})</option>`).join('')}</select></div><div><label>الكمية</label><input class="ln-qty" type="number" min="1" step="1" value="1" oninput="updateTotals('${type}')"></div><div><label>السعر</label><input class="ln-price" type="number" min="0" step=".01" oninput="updateTotals('${type}')"></div><div><label>الإجمالي</label><input class="ln-total" disabled value="0.00"></div><button onclick="this.parentElement.remove();updateTotals('${type}')">×</button>`;host.appendChild(line)}
+function renderInventory(){let q=(invSearch.value||'').trim().toLowerCase();let arr=db.products.filter(p=>String(p.name||'').toLowerCase().includes(q)||String(p.code||'').toLowerCase().includes(q));inventoryRows.innerHTML=arr.map(p=>`<tr class="${p.qty<=(p.min??3)?'low':''}"><td>${esc(p.name)}${p.qty<=(p.min??3)?' ⚠':''}</td><td>${esc(p.code||'—')}</td><td>${p.qty}</td><td>${money(p.cost)}</td><td>${money(p.price)}</td><td>${money(p.qty*p.cost)}</td><td><div class="row-actions"><button onclick="editProduct('${p.id}')">تعديل</button><button class="danger" onclick="deleteProduct('${p.id}')">حذف</button></div></td></tr>`).join('')||'<tr><td colspan="7">لا توجد أصناف</td></tr>'}
+function addLine(type){let host=document.getElementById(type+'Lines'),line=document.createElement('div');line.className='item-line';line.innerHTML=`<div class="wide"><label>الصنف</label><select class="ln-product" onchange="lineChanged(this,'${type}')"><option value="">اختار صنف</option>${db.products.map(p=>`<option value="${p.id}">${esc(p.name)}${p.code?' — '+esc(p.code):''} (المتاح ${p.qty})</option>`).join('')}</select></div><div><label>الكمية</label><input class="ln-qty" type="number" min="1" step="1" value="1" oninput="updateTotals('${type}')"></div><div><label>السعر</label><input class="ln-price" type="number" min="0" step=".01" oninput="updateTotals('${type}')"></div><div><label>الإجمالي</label><input class="ln-total" disabled value="0.00"></div><button onclick="this.parentElement.remove();updateTotals('${type}')">×</button>`;host.appendChild(line)}
 function lineChanged(sel,type){let p=db.products.find(x=>x.id===sel.value),line=sel.closest('.item-line');if(p)line.querySelector('.ln-price').value=type==='sale'?p.price:p.cost;updateTotals(type)}
 function getLines(type){return [...document.querySelectorAll('#'+type+'Lines .item-line')].map(el=>({productId:el.querySelector('.ln-product').value,qty:Number(el.querySelector('.ln-qty').value),price:Number(el.querySelector('.ln-price').value)}))}
 function updateTotals(type){let lines=getLines(type),total=0;document.querySelectorAll('#'+type+'Lines .item-line').forEach((el,i)=>{let n=(lines[i].qty||0)*(lines[i].price||0);el.querySelector('.ln-total').value=money(n);total+=n});let paid=Number(document.getElementById(type+'Paid').value||0);document.getElementById(type+'Total').textContent=money(total);document.getElementById(type+'Remaining').textContent=money(total-paid)}
@@ -206,15 +207,45 @@ function saveInvoice(type){
  let total=lines.reduce((s,l)=>s+l.qty*l.price,0);
  if(!Number.isFinite(paid)||paid<0||paid>total){alert('قيمة المدفوع غير صحيحة أو أكبر من الإجمالي.');return}
  for(let l of lines){let p=db.products.find(x=>x.id===l.productId);if(!p){alert('يوجد صنف غير موجود.');return}if(type==='sale'&&l.qty>p.qty){alert('الكمية غير كافية للصنف: '+p.name);return}}
- let normalized=lines.map(l=>{let p=db.products.find(x=>x.id===l.productId);return {productId:p.id,product:p.name,code:p.code,qty:l.qty,price:l.price,costAtTime:p.cost,lineTotal:l.qty*l.price}});
+ let normalized=lines.map(l=>{let p=db.products.find(x=>x.id===l.productId);return {productId:p.id,product:p.name,code:p.code||'',qty:l.qty,price:l.price,costAtTime:p.cost,lineTotal:l.qty*l.price}});
  for(let l of normalized){let p=db.products.find(x=>x.id===l.productId);p.qty+=type==='sale'?-l.qty:l.qty;if(type==='purchase')p.cost=l.price}
  let inv={id:id(),invoice:invoiceNo,date:document.getElementById(type+'Date').value||today(),party:document.getElementById(type==='sale'?'saleCustomer':'purchaseSupplier').value.trim(),note:document.getElementById(type+'Note').value.trim(),lines:normalized,total,paid,remaining:total-paid};
  db[type==='sale'?'sales':'purchases'].unshift(inv);persist();renderAll();printInvoice(type,inv);resetInvoice(type);
 }
 function nextNoFromCounter(type){return (type==='sale'?'م':'ش')+'-'+String(db.counters[type]).padStart(4,'0')}
-function printInvoice(type,inv){let title=type==='sale'?'فاتورة مبيعات':'فاتورة مشتريات';let w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة لطباعة الفاتورة.');return}w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Tahoma;padding:25px}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #999;padding:9px;text-align:right}.sum{margin-top:20px;line-height:2}</style></head><body><h2>محل قطع الغيار</h2><h3>${title}</h3><p>رقم الفاتورة: ${esc(inv.invoice)} | التاريخ: ${esc(inv.date)}</p><p>${type==='sale'?'العميل':'المورد'}: ${esc(inv.party||'غير مسجل')}</p><table><tr><th>الصنف</th><th>الكود</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${inv.lines.map(l=>`<tr><td>${esc(l.product)}</td><td>${esc(l.code)}</td><td>${l.qty}</td><td>${money(l.price)}</td><td>${money(l.lineTotal)}</td></tr>`).join('')}</table><div class="sum">الإجمالي: ${money(inv.total)}<br>المدفوع: ${money(inv.paid)}<br>المتبقي: ${money(inv.remaining)}<br>ملاحظات: ${esc(inv.note)}</div><p style="margin-top:50px">شكرًا لتعاملكم معنا</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function printInvoice(type,inv){let title=type==='sale'?'فاتورة مبيعات':'فاتورة مشتريات';let w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة لطباعة الفاتورة.');return}w.document.write(`<html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>body{font-family:Tahoma;padding:25px}h2{text-align:center}table{width:100%;border-collapse:collapse;margin-top:20px}td,th{border:1px solid #999;padding:9px;text-align:right}.sum{margin-top:20px;line-height:2}</style></head><body><h2>المزاحم1</h2><p style="text-align:center">تحت إدارة أيمن مسعد</p><h3>${title}</h3><p>رقم الفاتورة: ${esc(inv.invoice)} | التاريخ: ${esc(inv.date)}</p><p>${type==='sale'?'العميل':'المورد'}: ${esc(inv.party||'غير مسجل')}</p><table><tr><th>الصنف</th><th>الكود</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr>${inv.lines.map(l=>`<tr><td>${esc(l.product)}</td><td>${esc(l.code||'—')}</td><td>${l.qty}</td><td>${money(l.price)}</td><td>${money(l.lineTotal)}</td></tr>`).join('')}</table><div class="sum">الإجمالي: ${money(inv.total)}<br>المدفوع: ${money(inv.paid)}<br>المتبقي: ${money(inv.remaining)}<br>ملاحظات: ${esc(inv.note)}</div><p style="margin-top:50px">شكرًا لتعاملكم معنا</p><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
 function showOldInvoice(type,invId){let inv=db[type==='sale'?'sales':'purchases'].find(x=>x.id===invId);if(inv)printInvoice(type,inv)}
-function renderInvoices(type){let arr=db[type==='sale'?'sales':'purchases'];let body=document.getElementById(type==='sale'?'salesRows':'purchaseRows');body.innerHTML=arr.map(x=>`<tr><td>${esc(x.invoice)}</td><td>${esc(x.date)}</td><td>${esc(x.party||'غير مسجل')}</td><td>${money(x.total)}</td><td>${money(x.paid)}</td><td>${money(x.remaining)}</td><td><button onclick="showOldInvoice('${type}','${x.id}')">طباعة</button></td></tr>`).join('')||'<tr><td colspan="7">لا توجد فواتير</td></tr>'}
+function renderInvoices(type){let arr=db[type==='sale'?'sales':'purchases'];let body=document.getElementById(type==='sale'?'salesRows':'purchaseRows');body.innerHTML=arr.map(x=>`<tr><td>${esc(x.invoice)}</td><td>${esc(x.date)}</td><td>${esc(x.party||'غير مسجل')}</td><td>${money(x.total)}</td><td>${money(x.paid)}</td><td>${money(x.remaining)}</td><td><div class="row-actions"><button onclick="showOldInvoice('${type}','${x.id}')">طباعة</button>${type==='purchase'?`<button class="danger" onclick="deletePurchaseInvoice('${x.id}')">حذف</button>`:''}</div></td></tr>`).join('')||'<tr><td colspan="7">لا توجد فواتير</td></tr>'}
+function deletePurchaseInvoice(invoiceId){
+ const inv=db.purchases.find(x=>x.id===invoiceId);if(!inv)return;
+ if(!confirm('تأكيد حذف فاتورة المشتريات '+inv.invoice+'؟ سيتم خصم كمياتها من المخزون.'))return;
+ // Check every line first; never allow stock to become negative.
+ const needed={};for(const line of (inv.lines||[])){const pid=line.productId;if(pid)needed[pid]=(needed[pid]||0)+Number(line.qty||0)}
+ for(const [pid,qty] of Object.entries(needed)){const product=db.products.find(p=>p.id===pid);if(!product||Number(product.qty||0)<qty){alert('لا يمكن حذف الفاتورة لأن بعض الكميات تم بيعها أو لم تعد متاحة بالكامل. لم يتم إجراء أي تغيير.');return}}
+ for(const [pid,qty] of Object.entries(needed)){const product=db.products.find(p=>p.id===pid);product.qty-=qty}
+ db.purchases=db.purchases.filter(x=>x.id!==invoiceId);persist();renderAll();alert('تم حذف فاتورة المشتريات وتحديث المخزون.');
+}
+function exportInvoicesToExcel(type){
+ if(typeof XLSX==='undefined'){alert('مكتبة Excel لم تُحمّل. اتصل بالإنترنت ثم أعد المحاولة.');return}
+ const prefix=type==='sale'?'sales':'purchases';
+ const from=document.getElementById(prefix+'ExportFrom').value;
+ const to=document.getElementById(prefix+'ExportTo').value;
+ if(from&&to&&from>to){alert('تاريخ البداية يجب أن يكون قبل تاريخ النهاية.');return}
+ const invoices=db[type==='sale'?'sales':'purchases'].filter(inv=>(!from||inv.date>=from)&&(!to||inv.date<=to));
+ if(!invoices.length){alert('لا توجد فواتير في الفترة المحددة.');return}
+ const rows=[];
+ for(const inv of invoices){for(const line of (inv.lines||[])){rows.push({
+ 'اسم المحل':'المزاحم1','الإدارة':'أيمن مسعد','نوع الفاتورة':type==='sale'?'مبيعات':'مشتريات',
+ 'رقم الفاتورة':inv.invoice,'التاريخ':inv.date,[type==='sale'?'العميل':'المورد']:inv.party||'',
+ 'الصنف':line.product||'','الكود':line.code||'','الكمية':Number(line.qty||0),
+ 'سعر الوحدة':Number(line.price||0),'إجمالي الصنف':Number(line.lineTotal??(Number(line.qty||0)*Number(line.price||0))),
+ 'إجمالي الفاتورة':Number(inv.total||0),'المدفوع':Number(inv.paid||0),'المتبقي':Number(inv.remaining||0),'ملاحظات':inv.note||''
+ })}}
+ const ws=XLSX.utils.json_to_sheet(rows);ws['!cols']=[{wch:18},{wch:18},{wch:16},{wch:18},{wch:14},{wch:22},{wch:28},{wch:16},{wch:12},{wch:16},{wch:18},{wch:18},{wch:16},{wch:16},{wch:30}];
+ const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,type==='sale'?'المبيعات':'المشتريات');
+ const suffix=(from||'كل_الفترات')+(to?'_الى_'+to:'');
+ XLSX.writeFile(wb,`المزاحم1_${type==='sale'?'مبيعات':'مشتريات'}_${suffix}.xlsx`);
+}
 function addExpense(){let name=eName.value.trim(),amount=Number(eAmount.value),date=eDate.value||today();if(!name||!Number.isFinite(amount)||amount<=0){alert('اكتب البيان والمبلغ الصحيح.');return}db.expenses.unshift({id:id(),name,amount,date});persist();eName.value='';eAmount.value='';renderAll()}
 function deleteExpense(eid){if(confirm('حذف المصروف؟')){db.expenses=db.expenses.filter(x=>x.id!==eid);persist();renderAll()}}
 function renderExpenses(){expenseRows.innerHTML=db.expenses.map(e=>`<tr><td>${esc(e.date)}</td><td>${esc(e.name)}</td><td>${money(e.amount)}</td><td><button class="danger" onclick="deleteExpense('${e.id}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="4">لا توجد مصروفات</td></tr>'}
