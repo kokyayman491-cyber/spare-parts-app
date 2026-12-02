@@ -34,10 +34,22 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 @media(max-width:600px){.item-line{grid-template-columns:1fr 1fr}.item-line .wide{grid-column:1/-1}}
 @media print{header,nav,.no-print,footer{display:none!important}body{background:white}.panel{border:0}.print-only{display:block!important}}
 </style>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 <header><h1>المزاحم1</h1><small>تحت إدارة أيمن مسعد · المخزون · المبيعات · المشتريات · الحسابات · المصروفات</small></header>
-<nav class="no-print" id="nav">
+<section class="panel no-print" id="authPanel">
+  <h3>تسجيل الدخول للمحل</h3>
+  <input id="authEmail" type="email" placeholder="البريد الإلكتروني">
+  <input id="authPassword" type="password" placeholder="كلمة المرور">
+  <div class="form-actions">
+    <button onclick="signIn()">تسجيل الدخول</button>
+    <button class="secondary" onclick="signUp()">إنشاء حساب</button>
+    <button class="danger" onclick="signOut()">تسجيل الخروج</button>
+  </div>
+  <p id="authStatus" class="muted">سجّل الدخول للمتابعة</p>
+</section>
+ <nav class="no-print" id="nav">
 <button data-page="home" class="active">الرئيسية</button>
 <button data-page="inventory">المخزون</button>
 <button data-page="sales">المبيعات</button>
@@ -141,6 +153,34 @@ footer{text-align:center;color:#718091;font-size:12px;padding:20px}
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 const KEY='sparePartsManager_v1';
+ const SUPABASE_URL='https://hkhrearjbwogtozzdunm.supabase.co';
+const SUPABASE_KEY='sb_publishable_z2Bz7YEwfh6jDC-YzirkCw_YoCiVoFL';
+const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+async function signUp(){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){alert('اكتبي البريد الإلكتروني وكلمة المرور');return}
+ const {error}=await sb.auth.signUp({email,password});
+ document.getElementById('authStatus').textContent=error?error.message:'تم إرسال طلب إنشاء الحساب. راجعي بريدك الإلكتروني إذا طُلب التأكيد.';
+}
+
+async function signIn(){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email||!password){alert('اكتبي البريد الإلكتروني وكلمة المرور');return}
+ const {data,error}=await sb.auth.signInWithPassword({email,password});
+ document.getElementById('authStatus').textContent=error?error.message:'تم تسجيل الدخول: '+data.user.email;
+}
+
+async function signOut(){
+ const {error}=await sb.auth.signOut();
+ document.getElementById('authStatus').textContent=error?error.message:'تم تسجيل الخروج';
+}
+
+sb.auth.getSession().then(({data})=>{
+ if(data.session) document.getElementById('authStatus').textContent='تم تسجيل الدخول: '+data.session.user.email;
+});
 const iName=document.getElementById('iName');
 const iCode=document.getElementById('iCode');
 const iQty=document.getElementById('iQty');
